@@ -10,7 +10,7 @@ const PopularProducts = () => {
     const getProducts = async () => {
       try {
         const response = await fetch(
-          "https://backend-liard-eight.vercel.app/api/productss",
+          `${process.env.NEXT_PUBLIC_API_BASE_URL || "https://backend-liard-eight.vercel.app"}/api/productss`,
           { cache: "no-store" }
         );
         const data = await response.json();

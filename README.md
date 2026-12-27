@@ -1,38 +1,46 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# AJIO Clone
+
+A front-end clone of the AJIO e-commerce storefront, built with Next.js and Tailwind CSS. It recreates the AJIO home page experience — carousels, poster sections, product grids, wishlist, and login/register flows.
+
+## Tech Stack
+
+- Next.js 13 (Pages Router)
+- React 18
+- Tailwind CSS 3
+- Redux Toolkit (wishlist state)
+- Axios
+
+## Features
+
+- AJIO-style home page with promotional carousels and poster sections
+- Product listing page with sidebar filters
+- Wishlist powered by Redux, persisted in localStorage
+- Login and register pages connected to a separate backend API
+
+## Backend
+
+This repository contains the front end only. Login, register and product data come from a separately deployed backend API. The base URL can be configured with an environment variable:
+
+```env
+NEXT_PUBLIC_API_BASE_URL=https://backend-liard-eight.vercel.app
+```
+
+When the variable is not set, the app falls back to that deployed backend. Copy `.env.example` to `.env.local` to point the app at your own backend. No secrets are needed in this repo; any database or JWT secrets belong to the backend service, not the front end.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+## Scripts
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
-
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
-
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm start` | Start the production server |
+| `npm run lint` | Run ESLint |

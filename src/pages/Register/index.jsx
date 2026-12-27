@@ -14,7 +14,7 @@ export default function Page() {
       return alert("All fields are mandatory please fill");
     }
 
-    let result = await fetch("https://backend-liard-eight.vercel.app/api/auth", {
+    let result = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL || "https://backend-liard-eight.vercel.app"}/api/auth`, {
       method: "POST",
       body: JSON.stringify({ name, email, password }),
     });

@@ -11,7 +11,7 @@ export default function Page() {
   const loginAuth = async () => {
     console.log(email);
     const response = await fetch(
-      "https://backend-liard-eight.vercel.app/api/auth/getUser",
+      `${process.env.NEXT_PUBLIC_API_BASE_URL || "https://backend-liard-eight.vercel.app"}/api/auth/getUser`,
       {
         method: "POST",
         body: JSON.stringify({ email, password }),
